@@ -39,8 +39,6 @@ interface NoticeBanner {
   readonly message: string
 }
 
-const QUICK_QUERIES = ['find-skills', 'react', 'typescript', 'testing', 'git']
-
 export function formatInstalls(count: number): string {
   if (!Number.isFinite(count) || count <= 0) return '0'
   if (count >= 1_000_000) return `${(count / 1_000_000).toFixed(1).replace(/\.0$/, '')}M`
@@ -411,7 +409,6 @@ const PANEL_STYLES = `
 
 export function SkillsManagerPanel({ api, title = 'Skills.sh 技能管理' }: SkillsManagerPanelProps) {
   const [activeTab, setActiveTab] = useState<ActiveTab>('discover')
-  const [skillsRoot, setSkillsRoot] = useState<string>('')
   const [lastCheckedAt, setLastCheckedAt] = useState<number | undefined>(undefined)
 
   // Discover state
@@ -439,7 +436,6 @@ export function SkillsManagerPanel({ api, title = 'Skills.sh 技能管理' }: Sk
     try {
       const res = await api.listManaged()
       setManagedSkills(res.skills)
-      setSkillsRoot(res.skillsRoot)
       setLastCheckedAt(res.lastCheckedAt)
       if (showSuccessNotice) {
         setNotice({
@@ -723,8 +719,7 @@ export function SkillsManagerPanel({ api, title = 'Skills.sh 技能管理' }: Sk
             <IconSkillsSh size={18} />
             <span>{title}</span>
           </h3>
-          <p className="dsm-subtitle">在线数据源：仅使用 https://www.skills.sh/ · 所有变更严格限定在 DSH 技能目录内</p>
-          {skillsRoot && <span className="dsm-root-path" title={skillsRoot}>DSH 技能目录：{skillsRoot}</span>}
+          <p className="dsm-subtitle">数据源：https://www.skills.sh/</p>
         </div>
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
           <span className="dsm-badge dsm-badge-info">受管 {managedSkills.length}</span>
@@ -777,7 +772,7 @@ export function SkillsManagerPanel({ api, title = 'Skills.sh 技能管理' }: Sk
               type="search"
               className="dsm-input"
               aria-label="搜索 Skills.sh 技能关键词"
-              placeholder="输入关键词搜索 Skills.sh（例如 find-skills、react、testing）"
+              placeholder="输入关键词搜索 Skills.sh（例如 find-skills、react）"
               value={queryInput}
               onChange={(event) => setQueryInput(event.target.value)}
             />
@@ -785,23 +780,6 @@ export function SkillsManagerPanel({ api, title = 'Skills.sh 技能管理' }: Sk
               {searchLoading ? '搜索中…' : '搜索'}
             </button>
           </form>
-
-          <div className="dsm-chips" aria-label="快捷关键词">
-            <span style={{ fontSize: 11, color: 'var(--dsw-alias-label-secondary, #4b5563)' }}>推荐：</span>
-            {QUICK_QUERIES.map((keyword) => (
-              <button
-                key={keyword}
-                type="button"
-                className="dsm-chip"
-                onClick={() => {
-                  setQueryInput(keyword)
-                  void runSearch(keyword)
-                }}
-              >
-                {keyword}
-              </button>
-            ))}
-          </div>
 
           <div className="dsm-body">
             {searchLoading && (
@@ -812,7 +790,10 @@ export function SkillsManagerPanel({ api, title = 'Skills.sh 技能管理' }: Sk
 
             {!searchLoading && searchError && (
               <div className="dsm-empty" role="alert">
-                <p style={{ margin: '0 0 10px', color: 'var(--dsw-alias-state-error-primary, #dc2626)' }}>搜索失败：{searchError}</p>
+                <p style={{ margin: '0 0 6px', color: 'var(--dsw-alias-state-error-primary, #dc2626)', fontWeight: 500 }}>
+                  网络请求失败：无法连接 skills.sh
+                </p>
+                <p style={{ margin: '0 0 12px', fontSize: 11 }}>{searchError}</p>
                 <button
                   type="button"
                   className="dsm-btn"
@@ -825,13 +806,13 @@ export function SkillsManagerPanel({ api, title = 'Skills.sh 技能管理' }: Sk
 
             {!searchLoading && !searchError && !hasSearched && (
               <div className="dsm-empty">
-                输入关键词或点击上方推荐标签，从 https://www.skills.sh/ 浏览和安装技能。
+                输入关键词，从 https://www.skills.sh/ 搜索并安装技能。
               </div>
             )}
 
             {!searchLoading && !searchError && hasSearched && searchResults.length === 0 && (
               <div className="dsm-empty">
-                未找到与「{submittedQuery}」匹配的 Skills.sh 技能，请尝试其他关键词。
+                没有搜索到与「{submittedQuery}」相关的技能，请尝试其他关键词。
               </div>
             )}
 

@@ -130,12 +130,23 @@ describe('SkillsManagerPanel and DSH Settings slot registration', () => {
       await flush()
     })
 
-    // Trigger search via quick query chip
-    const findChip = Array.from(container.querySelectorAll('button')).find((b) => b.textContent === 'find-skills')!
-    await act(async () => {
-      findChip.click()
-      await flush()
-    })
+    const submitSearch = async (keyword: string) => {
+      const input = container.querySelector('input[type="search"]') as HTMLInputElement
+      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set
+      await act(async () => {
+        setter?.call(input, keyword)
+        input.dispatchEvent(new Event('input', { bubbles: true }))
+        await flush()
+      })
+      const form = container.querySelector('form')!
+      await act(async () => {
+        form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
+        await flush()
+      })
+    }
+
+    // Trigger search via search form
+    await submitSearch('find-skills')
 
     const card = container.querySelector('[data-testid="remote-skill-find-skills"]')!
     expect(card.textContent).toContain('find-skills')
@@ -166,19 +177,14 @@ describe('SkillsManagerPanel and DSH Settings slot registration', () => {
 
     // Empty result state
     searchMode = 'empty'
-    await act(async () => {
-      findChip.click()
-      await flush()
-    })
-    expect(container.textContent).toContain('未找到与「find-skills」匹配的 Skills.sh 技能')
+    await submitSearch('find-skills')
+    expect(container.textContent).toContain('没有搜索到与「find-skills」相关的技能')
 
     // Network error state with Retry
     searchMode = 'error'
-    await act(async () => {
-      findChip.click()
-      await flush()
-    })
-    expect(container.textContent).toContain('搜索失败：skills.sh unreachable')
+    await submitSearch('find-skills')
+    expect(container.textContent).toContain('网络请求失败：无法连接 skills.sh')
+    expect(container.textContent).toContain('skills.sh unreachable')
     expect(container.textContent).toContain('重试')
   })
 
