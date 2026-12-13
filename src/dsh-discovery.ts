@@ -19,7 +19,9 @@ export interface DshPresetScopeLeaseLike {
 }
 
 export interface DshAgentPresetsLike {
-  list?: () => readonly { readonly id: string; readonly broken?: boolean }[]
+  list?: () =>
+    | readonly { readonly id: string; readonly broken?: boolean }[]
+    | Promise<readonly { readonly id: string; readonly broken?: boolean }[]>
   acquireScope?: (id: string) => Promise<DshPresetScopeLeaseLike | undefined>
 }
 
@@ -75,7 +77,8 @@ export async function probeDshLiveDiscovery(host: DshHostLike): Promise<DshDisco
   let sawAnyLocal = false
   const presets = host.get?.('agentPresets') as DshAgentPresetsLike | undefined
   if (presets && typeof presets.list === 'function' && typeof presets.acquireScope === 'function') {
-    const list = presets.list()
+    const rawList = await presets.list()
+    const list = Array.isArray(rawList) ? rawList : []
     for (const preset of list) {
       if (!preset || preset.broken) continue
       let lease: DshPresetScopeLeaseLike | undefined
