@@ -24,7 +24,10 @@ export interface DshAgentPresetsLike {
     list?: () => readonly {
         readonly id: string;
         readonly broken?: boolean;
-    }[];
+    }[] | Promise<readonly {
+        readonly id: string;
+        readonly broken?: boolean;
+    }[]>;
     acquireScope?: (id: string) => Promise<DshPresetScopeLeaseLike | undefined>;
 }
 export interface DshHostLike {

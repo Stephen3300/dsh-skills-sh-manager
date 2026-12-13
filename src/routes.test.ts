@@ -88,7 +88,7 @@ describe('Host plugin entrypoint and /api/skills-sh-manager/* routes', () => {
         }
         if (serviceName === 'agentPresets') {
           return {
-            list: () => [{ id: 'standard' }],
+            list: async () => [{ id: 'standard' }],
             acquireScope: async () => ({
               key: 'scope-standard',
               [Symbol.asyncDispose]: async () => {},

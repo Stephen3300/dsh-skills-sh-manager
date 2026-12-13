@@ -248,6 +248,14 @@ describe('SkillsManagerPanel and DSH Settings slot registration', () => {
     const goneCard = container.querySelector('[data-testid="managed-skill-gone-skill"]')!
     expect(goneCard.textContent).toContain('来源失效')
 
+    // Click Refresh -> shows explicit refresh success notice
+    const refreshBtn = Array.from(container.querySelectorAll('button')).find((b) => b.textContent === '刷新')!
+    await act(async () => {
+      refreshBtn.click()
+      await flush()
+    })
+    expect(container.textContent).toContain('已刷新本机受管技能列表（共 2 项）')
+
     // Click Update on find-skills -> must NOT call update until confirmed
     const findCard = container.querySelector('[data-testid="managed-skill-find-skills"]')!
     const updateBtn = Array.from(findCard.querySelectorAll('button')).find((b) => b.textContent === '更新')!

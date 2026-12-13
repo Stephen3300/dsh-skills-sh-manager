@@ -433,7 +433,7 @@ export function SkillsManagerPanel({ api, title = 'Skills.sh 技能管理' }: Sk
   const [notice, setNotice] = useState<NoticeBanner | null>(null)
   const [confirmDialog, setConfirmDialog] = useState<ConfirmDialogState | null>(null)
 
-  const refreshManaged = useCallback(async () => {
+  const refreshManaged = useCallback(async (showSuccessNotice = false) => {
     setManagedLoading(true)
     setManagedError(null)
     try {
@@ -441,8 +441,21 @@ export function SkillsManagerPanel({ api, title = 'Skills.sh 技能管理' }: Sk
       setManagedSkills(res.skills)
       setSkillsRoot(res.skillsRoot)
       setLastCheckedAt(res.lastCheckedAt)
+      if (showSuccessNotice) {
+        setNotice({
+          tone: 'success',
+          message: `已刷新本机受管技能列表（共 ${res.skills.length} 项）。`,
+        })
+      }
     } catch (error) {
-      setManagedError(error instanceof Error ? error.message : String(error))
+      const message = error instanceof Error ? error.message : String(error)
+      setManagedError(message)
+      if (showSuccessNotice) {
+        setNotice({
+          tone: 'error',
+          message: `刷新失败：${message}`,
+        })
+      }
     } finally {
       setManagedLoading(false)
     }
@@ -896,7 +909,7 @@ export function SkillsManagerPanel({ api, title = 'Skills.sh 技能管理' }: Sk
               type="button"
               className="dsm-btn"
               disabled={managedLoading}
-              onClick={() => void refreshManaged()}
+              onClick={() => void refreshManaged(true)}
             >
               {managedLoading ? '刷新中…' : '刷新'}
             </button>
