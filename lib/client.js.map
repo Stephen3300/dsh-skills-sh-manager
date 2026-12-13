@@ -1,0 +1,1 @@
+{"version":3,"file":"client.js","names":[],"sources":["../src/client/index.tsx"],"sourcesContent":["export const inject = ['slots', 'locale', 'connection']\n\nexport function apply(): void {\n  // Client entrypoint will be wired in Issue #6\n}\n"],"mappings":";;;;;AAAA,MAAa,SAAS;CAAC;CAAS;CAAU;AAAY;AAEtD,SAAgB,QAAc,CAE9B"}
