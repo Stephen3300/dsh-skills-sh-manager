@@ -179,7 +179,6 @@ try {
   Push-Location $tmpWt
   try {
     git fetch origin main | Out-Null
-    git checkout -B main origin/main | Out-Null
 
     foreach ($s in $slices) {
       $branch = $s.branch
