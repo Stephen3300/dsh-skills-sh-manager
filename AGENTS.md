@@ -21,7 +21,7 @@ Repository instructions for AI coding agents working on `dsh-skills-sh-manager`.
 
 ### Issue tracker
 
-GitHub Issues (`Splash-savage/dsh-skills-sh-manager`, via `gh` CLI). See `docs/agents/issue-tracker.md`.
+GitHub Issues (`Stephen3300/dsh-skills-sh-manager`, via `gh` CLI). See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

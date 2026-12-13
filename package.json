@@ -4,14 +4,14 @@
   "description": "DeepSeek Harness (DSH) plugin to search, install, update, and uninstall skills from https://www.skills.sh/ inside DSH WebUI Settings.",
   "type": "module",
   "license": "MIT",
-  "author": "Splash-savage",
+  "author": "Stephen3300",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Splash-savage/dsh-skills-sh-manager.git"
+    "url": "git+https://github.com/Stephen3300/dsh-skills-sh-manager.git"
   },
-  "homepage": "https://github.com/Splash-savage/dsh-skills-sh-manager#readme",
+  "homepage": "https://github.com/Stephen3300/dsh-skills-sh-manager#readme",
   "bugs": {
-    "url": "https://github.com/Splash-savage/dsh-skills-sh-manager/issues"
+    "url": "https://github.com/Stephen3300/dsh-skills-sh-manager/issues"
   },
   "engines": {
     "node": ">=20.0.0",

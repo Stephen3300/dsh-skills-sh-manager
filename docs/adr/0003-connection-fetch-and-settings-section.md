@@ -12,7 +12,7 @@ DSH plugins must work without modifying DSH source code, expose an independent e
 1. **Host Routes**: Register `/api/skills-sh-manager/*` via `ctx.connection.fetch.register()` (`@deepseek-ai/dsh-client-connection`). DSH's built-in `Connection` layer enforces Host/Origin trust checks, `sec-fetch-site`, and authenticated owner-peer Cookies automatically on both Web and Desktop transports.
 2. **Client Slot Entry**: Export `./client` built as a DSH lazy-CJS `window.__ModuleLoader__.load` factory (`platform: "web"`) registering `settings.section` and `settings.section.icon` with id `skills-sh-manager`.
 3. **DSH Discovery Verification**: When installing or updating a skill, validate `SKILL.md` frontmatter against DSH's rules (`name` + `description`), write `<DSH Skill Root>/<localName>/SKILL.md`, and optionally probe `ctx.skills` / `agentPresets` scopes to report live DSH discovery status without touching DSH source code.
-4. **Zero-Friction GitHub Install**: Commit built `lib/` outputs alongside `src/` and declare `dsh.bundle.patch: "./cordis.patch.yml"`, with `engines.dsh: ">=0.2.0 <0.4.0-0"`, so `dsh plugin --profile web add github:Splash-savage/dsh-skills-sh-manager` works out of the box without requiring pnpm `allowBuilds` approval.
+4. **Zero-Friction GitHub Install**: Commit built `lib/` outputs alongside `src/` and declare `dsh.bundle.patch: "./cordis.patch.yml"`, with `engines.dsh: ">=0.2.0 <0.4.0-0"`, so `dsh plugin --profile web add github:Stephen3300/dsh-skills-sh-manager` works out of the box without requiring pnpm `allowBuilds` approval.
 
 ## Consequences
 

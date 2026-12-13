@@ -12,7 +12,7 @@ Deliver an installable DSH plugin (`dsh-skills-sh-manager`) that registers an in
 
 ## User Stories
 
-1. As a DSH user, I want to install the plugin via `dsh plugin --profile web add github:Splash-savage/dsh-skills-sh-manager`, so that I can enable it without modifying DSH source code.
+1. As a DSH user, I want to install the plugin via `dsh plugin --profile web add github:Stephen3300/dsh-skills-sh-manager`, so that I can enable it without modifying DSH source code.
 2. As a DSH user, I want an independent entry in DSH WebUI Settings, so that I can open Skills.sh management alongside built-in Settings tabs.
 3. As a DSH user, I want to search skills from `https://www.skills.sh/` by keyword, so that I can discover relevant skills inside DSH.
 4. As a DSH user, I want each search result to display skill name, description, source (`owner/repo`), install count, and a clickable link to its Skills.sh page, so that I can evaluate a skill before installing.

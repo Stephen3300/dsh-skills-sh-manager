@@ -7,7 +7,7 @@ DeepSeek Harness (DSH) 技能管理插件：无需修改 DSH 源代码，在 DSH
 在已安装 `dsh` CLI 的环境中，复制执行以下命令即可直接从 GitHub 仓库安装到 Web profile：
 
 ```sh
-dsh plugin --profile web add github:Splash-savage/dsh-skills-sh-manager
+dsh plugin --profile web add github:Stephen3300/dsh-skills-sh-manager
 ```
 
 重启或启动 DSH WebUI 后，打开 **设置 → Skills.sh 技能管理** 即可使用。

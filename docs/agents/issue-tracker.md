@@ -1,6 +1,6 @@
 # Issue tracker: GitHub
 
-Issues and specs for this repo live as GitHub issues in `Splash-savage/dsh-skills-sh-manager`. Use the `gh` CLI for all operations.
+Issues and specs for this repo live as GitHub issues in `Stephen3300/dsh-skills-sh-manager`. Use the `gh` CLI for all operations.
 
 ## Conventions
 
