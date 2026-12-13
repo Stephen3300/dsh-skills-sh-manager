@@ -3,7 +3,7 @@
 ## 0:00 - 0:40 | 1. 插件安装与设置页入口
 1. 在终端展示仓库首页 README 的一键安装命令并执行：
    ```sh
-   dsh plugin --profile web add github:Splash-savage/dsh-skills-sh-manager
+   dsh plugin --profile web add github:Stephen3300/dsh-skills-sh-manager
    ```
 2. 启动 DSH WebUI（`dsh --profile web`），打开 **设置** 弹窗，展示左侧独立入口 **Skills.sh 技能管理**（含自定义图标）以及顶部显示的本机 DSH 技能目录路径（`~/.dsh/skills`）。
 

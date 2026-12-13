@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  End-to-end GitHub publisher for Splash-savage/dsh-skills-sh-manager.
+  End-to-end GitHub publisher for Stephen3300/dsh-skills-sh-manager.
   Creates the public repository, Matt Pocock triage labels, Spec parent issue,
   6 sub-issues with native blocked-by dependencies, and 6 REAL merged Pull Requests
   (one per feature slice) referencing each issue with test evidence, AI tool/model,
@@ -12,10 +12,12 @@
     .\scripts\publish-to-github.ps1
 #>
 param(
-  [string]$Repo = "Splash-savage/dsh-skills-sh-manager"
+  [string]$Repo = "Stephen3300/dsh-skills-sh-manager"
 )
 
-$ErrorActionPreference = 'Stop'
+# Use Continue so Windows PowerShell 5.1 does not abort on benign stderr from git/gh;
+# we explicitly check $LASTEXITCODE on every critical command.
+$ErrorActionPreference = 'Continue'
 
 # Ensure gh CLI is on PATH in fresh PowerShell sessions
 $ghBin = "C:\Program Files\GitHub CLI"
